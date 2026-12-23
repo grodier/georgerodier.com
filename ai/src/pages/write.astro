@@ -1,34 +1,39 @@
 ---
 import { site } from "../config.ts";
 import { account, SAMPLE_DID } from "../lib/pds.ts";
-import sample from "../sample/records.json";
 import Base from "../layouts/Base.astro";
 import { clientMetadata } from "../write/client.ts";
 import type { Config } from "../write/store.ts";
 
-const config: Config = {
-  site,
-  account,
-  did: account?.did ?? SAMPLE_DID,
-  scope: clientMetadata.scope,
-  sample: account ? [] : sample.records,
-};
+const config: Config = { site, account, did: account?.did ?? SAMPLE_DID, scope: clientMetadata.scope };
+
+const bookmarklet = `javascript:void open("${site.url}/write?"+new URLSearchParams({link:location.href,title:document.title,note:String(getSelection()).slice(0,2000)}))`;
 ---
 
 <Base title="Write">
   <meta slot="head" name="robots" content="noindex" />
 
-  {!account && <p>Demo: nothing leaves this browser.</p>}
   <p id="status" role="status" data-config={JSON.stringify(config)}></p>
 
   <section id="signed-out" hidden>
-    <button type="button" id="sign-in">Sign in as @{account?.handle}</button>
+    <p>
+      {account
+        ? `Only @${account.handle} can write here.`
+        : "Demo of the sign-in screen. The real button opens your Atmosphere account's own sign-in page."}
+    </p>
+    <button type="button" id="sign-in">Sign in</button>
   </section>
 
   <section id="list" hidden>
-    <p><a href="#new" id="new"></a></p>
+    {!account && <p>Demo: nothing leaves this browser.</p>}
+    <p><a href="#new">New note</a></p>
     <details>
-      <summary>Settings</summary>
+      <summary>{account ? `Signed in as @${account.handle}` : "Signed in to the demo"} (settings, sign out)</summary>
+      <button type="button" id="sign-out">Sign out</button>
+      <p>
+        <a href={bookmarklet}>Note this page</a>: drag this link to your bookmarks bar. Click it on any
+        page to start a draft with that page's address, title and the text you selected.
+      </p>
       <label>
         Rebuild address
         <input id="hook" type="url" pattern="https://.+" title="An https:// address" autocomplete="off" />
@@ -37,39 +42,53 @@ const config: Config = {
         Cloudflare calls this a deploy hook. It's called after every change so the site rebuilds, and
         it's kept in this browser only.
       </p>
-      {account && <button type="button" id="sign-out">Sign out</button>}
     </details>
-    <ul id="posts"></ul>
+    <section>
+      <h2>Drafts</h2>
+      <ul id="drafts"></ul>
+    </section>
+    <section>
+      <h2>Published</h2>
+      <ul id="posts"></ul>
+    </section>
   </section>
 
   <section id="editor" hidden>
     <p><a href="#">All notes</a></p>
-    <p id="restored" hidden>
-      <span></span>{" "}
-      <button type="button" id="discard">Discard</button>
-    </p>
     <form id="form">
       <fieldset id="fields">
-        <label>Title <input name="title" required maxlength="500" autocomplete="off" /></label>
+        <label>Title (optional) <input name="title" maxlength="500" autocomplete="off" /></label>
         <label>
           Link (optional)
           <input name="link" type="url" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" title="An http:// or https:// address" autocomplete="off" />
         </label>
-        <label>Note (Markdown) <textarea name="body" rows="12"></textarea></label>
+        <label for="body">Note (Markdown)</label>
+        <div id="toolbar" role="group" aria-label="Insert into the note">
+          <button type="button" data-action="prompt">Prompt</button>
+          <button type="button" data-action="code">Code</button>
+          <button type="button" data-action="quote">Quote</button>
+          <button type="button" data-action="link">Link</button>
+          <button type="button" data-action="image">Image</button>
+          <input id="chooser" type="file" accept="image/*" multiple hidden />
+        </div>
+        <textarea id="body" name="body" rows="6"></textarea>
+        <p id="caption-help" hidden>To add a caption, put it in quotes after the image's address: <code>![Description](address "Caption")</code></p>
         <label>Tags (separated by commas) <input name="tags" autocapitalize="none" autocomplete="off" /></label>
-        <details id="preview">
-          <summary>Preview</summary>
-          <div></div>
-        </details>
+        <div id="used-tags" role="group" aria-label="Your most used tags"></div>
         <!-- Not a submit button: Enter in a text field would publish by accident. -->
         <button type="button" id="save">Publish</button>
+        <button type="button" id="discard">Discard</button>
         <button type="button" id="delete">Delete</button>
+        <details id="preview">
+          <summary>Preview</summary>
+          <div id="preview-content"></div>
+        </details>
       </fieldset>
     </form>
   </section>
 
   <dialog id="confirm">
-    <p></p>
+    <p id="question"></p>
     <button type="button" id="yes"></button>
     <button type="button" id="no" autofocus>Cancel</button>
   </dialog>
@@ -86,6 +105,12 @@ const config: Config = {
   label { display: block; margin: 1em 0; }
   input, textarea, button { font: inherit; padding: 0.5em; }
   input, textarea { box-sizing: border-box; display: block; width: 100%; }
-  button { margin-right: 0.5em; }
-  li, summary { padding: 0.4em 0; }
+  textarea { field-sizing: content; min-height: 10em; }
+  input[hidden] { display: none; }
+  button { margin: 0 0.25em 0.5em 0; min-height: 2.75em; }
+  [aria-pressed="true"]::before { content: "✓ "; }
+  #list li { padding: 0.5em 0; }
+  li a, section > p > a, summary { padding: 0.8em 0; }
+  #used-tags { margin-bottom: 1em; }
+  ::placeholder { color: inherit; opacity: 0.7; }
 </style>

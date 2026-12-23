@@ -7,7 +7,7 @@ export const clientMetadata = {
   client_name: new URL(site.url).hostname,
   client_uri: site.url,
   redirect_uris: [`${site.url}/write`],
-  scope: `atproto repo:${PUBLICATION} repo:${DOCUMENT}`,
+  scope: `atproto repo:${PUBLICATION} repo:${DOCUMENT} blob:image/*`,
   grant_types: ["authorization_code", "refresh_token"],
   response_types: ["code"],
   token_endpoint_auth_method: "none",

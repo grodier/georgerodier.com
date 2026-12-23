@@ -1,8 +1,83 @@
 {
   "records": [
     {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n5byqn3dk22b",
+      "cid": "bafyreisample3n5byqn3dk22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/a-review-prompt-worth-keeping",
+        "title": "A review prompt worth keeping",
+        "description": "Asking for \"a review\" gets me a list of naming suggestions and a compliment. Being specific about what counts as a finding gets me something I can use. This is the one I start from: The last line…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Asking for \"a review\" gets me a list of naming suggestions and a compliment. Being specific about what counts as a finding gets me something I can use. This is the one I start from:\n\n```prompt\nReview the changes on this branch against main. Read the code around each change before you judge it, not just the diff.\n\nLook for these, in this order:\n1. Bugs: an input, a state or a bit of timing that makes this code do the wrong thing.\n2. Missing cases: errors, empty values, retries, permissions.\n3. Tests that would still pass if the code were broken.\n4. Code we could delete without losing anything.\n\nFor each finding, give me:\n- the file and line\n- a concrete example that goes wrong: this input, that result\n- the smallest fix you'd accept\n\nLeave out formatting, naming and style unless they hide a bug. Leave out praise. If you aren't sure a finding is real, tell me what you'd check to find out. If nothing needs fixing, say so in one sentence and stop.\n```\n\nThe last line matters most. Without permission to find nothing, it will always find something."
+          }
+        },
+        "textContent": "Asking for \"a review\" gets me a list of naming suggestions and a compliment. Being specific about what counts as a finding gets me something I can use. This is the one I start from: Review the changes on this branch against main. Read the code around each change before you judge it, not just the diff. Look for these, in this order: 1. Bugs: an input, a state or a bit of timing that makes this code do the wrong thing. 2. Missing cases: errors, empty values, retries, permissions. 3. Tests that would still pass if the code were broken. 4. Code we could delete without losing anything. For each finding, give me: - the file and line - a concrete example that goes wrong: this input, that result - the smallest fix you'd accept Leave out formatting, naming and style unless they hide a bug. Leave out praise. If you aren't sure a finding is real, tell me what you'd check to find out. If nothing needs fixing, say so in one sentence and stop. The last line matters most. Without permission to find nothing, it will always find something.",
+        "tags": [
+          "prompting",
+          "code-review"
+        ],
+        "publishedAt": "2026-12-22T21:30:00.000Z"
+      }
+    },
+    {
       "uri": "at://did:web:sample.invalid/site.standard.document/3n5babgjf222b",
       "cid": "bafyreisample3n5babgjf222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/git-log-s-somefunction-finds-the-commits-that-added-or",
+        "title": "git log -S\"someFunction\" finds the commits that added or removed that text",
+        "description": "git log -S\"someFunction\" finds the commits that added or removed that text. I look this up about twice a year, so now it's written down somewhere I'll find it.",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "`git log -S\"someFunction\"` finds the commits that added or removed that text. I look this up about twice a year, so now it's written down somewhere I'll find it."
+          },
+          "untitled": true
+        },
+        "textContent": "git log -S\"someFunction\" finds the commits that added or removed that text. I look this up about twice a year, so now it's written down somewhere I'll find it.",
+        "tags": [
+          "git"
+        ],
+        "publishedAt": "2026-12-22T14:12:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n57a6gnns22b",
+      "cid": "bafyreisample3n57a6gnns22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/one-setting-apart",
+        "title": "One setting apart",
+        "description": "Simon Willison asked the same model for the same drawing twice and only changed how hard it was told to think. The post has what each one cost, too. I like this kind of test because you can judge it…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Simon Willison asked the same model for the same drawing twice and only changed how hard it was told to think. The post has what each one cost, too.\n\nhttps://bsky.app/profile/simonwillison.net/post/3n2tsb6pguk27\n\nI like this kind of test because you can judge it in two seconds. Most of what I ask a model for isn't that easy to look at."
+          }
+        },
+        "textContent": "Simon Willison asked the same model for the same drawing twice and only changed how hard it was told to think. The post has what each one cost, too. https://bsky.app/profile/simonwillison.net/post/3n2tsb6pguk27 I like this kind of test because you can judge it in two seconds. Most of what I ask a model for isn't that easy to look at.",
+        "tags": [
+          "models",
+          "evals"
+        ],
+        "publishedAt": "2026-12-21T19:05:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n54d56lm222b",
+      "cid": "bafyreisample3n54d56lm222b",
       "value": {
         "$type": "site.standard.document",
         "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
@@ -26,32 +101,37 @@
           "security",
           "agents"
         ],
-        "publishedAt": "2026-12-22T14:12:00.000Z"
+        "publishedAt": "2026-12-20T15:20:00.000Z"
       }
     },
     {
-      "uri": "at://did:web:sample.invalid/site.standard.document/3n55j54is222b",
-      "cid": "bafyreisample3n55j54is222b",
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4zplvyts22b",
+      "cid": "bafyreisample3n4zplvyts22b",
       "value": {
         "$type": "site.standard.document",
         "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
-        "path": "/notes/ask-for-the-plan-then-argue-with-it",
-        "title": "Ask for the plan, then argue with it",
-        "description": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide…",
+        "path": "/notes/playwrights-aria-snapshots",
+        "title": "Playwright's aria snapshots",
+        "description": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML. If the snapshot makes no sense, that's…",
         "content": {
           "$type": "at.markpub.markdown",
           "flavor": "gfm",
           "text": {
             "$type": "at.markpub.text",
-            "markdown": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide not to do?\n\nHalf the time the plan was fine and I learned something. The other half I just saved myself from reviewing the wrong 400 lines."
+            "markdown": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML.\n\nIf the snapshot makes no sense, that's not a problem with the model. That's what someone using a screen reader gets.\n\n![A web page next to its accessibility snapshot, an indented list of roles and names such as heading, paragraph and link](/sample/snapshot.webp \"One note from this site, as you see it and as a model would.\")"
           }
         },
-        "textContent": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide not to do? Half the time the plan was fine and I learned something. The other half I just saved myself from reviewing the wrong 400 lines.",
+        "textContent": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML. If the snapshot makes no sense, that's not a problem with the model. That's what someone using a screen reader gets. A web page next to its accessibility snapshot, an indented list of roles and names such as heading, paragraph and link",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://playwright.dev/docs/aria-snapshots"
+        },
         "tags": [
-          "prompting",
-          "workflow"
+          "testing",
+          "tools",
+          "accessibility"
         ],
-        "publishedAt": "2026-12-21T02:40:00.000Z"
+        "publishedAt": "2026-12-19T14:25:00.000Z"
       }
     },
     {
@@ -60,53 +140,76 @@
       "value": {
         "$type": "site.standard.document",
         "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
-        "path": "/notes/you-dont-need-an-eval-platform-to-start",
-        "title": "You don't need an eval platform to start",
-        "description": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file…",
+        "path": "/notes/an-agent-is-a-loop",
+        "title": "An agent is a loop",
+        "description": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left: The model asks for something, your…",
         "content": {
           "$type": "at.markpub.markdown",
           "flavor": "gfm",
           "text": {
             "$type": "at.markpub.text",
-            "markdown": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file and a loop.\n\n## Start with the failures you've already seen\n\nEvery time the output is wrong, write it down. The input, and what a good answer has to contain. That's a test case. Mine look like this:\n\n```js\nconst cases = [\n  {\n    input: \"Cancel my order, it hasn't shipped yet\",\n    check: (out) => out.action === \"cancel_order\",\n  },\n  {\n    input: \"Where is my order? Also, your website is very hard to read on my phone\",\n    check: (out) => out.action === \"track_order\" && out.topics.includes(\"feedback\"),\n  },\n];\n\nfor (const { input, check } of cases) {\n  const results = await Promise.all(Array.from({ length: 5 }, () => classify(input)));\n  console.log(results.filter(check).length, \"/ 5\", input);\n}\n```\n\nThe one odd thing compared to a normal unit test is running each case more than once. The same input can pass and then fail, so you're looking at a rate and not a green checkmark.\n\n## Use the dullest check that works\n\n| What you want to know | How to check it | Cost |\n| --- | --- | --- |\n| Is it valid JSON in the right shape? | Schema validation | Nothing |\n| Did it pick the right option? | `===` | Nothing |\n| Did it mention the refund policy? | A regular expression | Nothing |\n| Is the tone right? | Read ten of them yourself | Your lunch break |\n| Is the tone right, across thousands? | Another model, spot checked by you | Money, and some doubt |\n\nReach for the bottom row last. A model grading a model is useful, but now you have two things to evaluate.\n\n## What you get out of it\n\n1. You can change a prompt without crossing your fingers.\n2. You can try a cheaper model and know what you're giving up.\n3. You've written down what \"good\" means, which was the hard part all along.\n\nThe file will get messy. That's fine. When it hurts, go look at the platforms, and you'll know exactly what you need from one."
+            "markdown": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left:\n\n```ts\nconst messages = [{ role: \"user\", content: task }];\n\nfor (let turn = 0; turn < 20; turn++) {\n  const reply = await callModel({ messages, tools });\n  messages.push(reply);\n\n  if (reply.toolCalls.length === 0) return reply.text;\n\n  for (const call of reply.toolCalls) {\n    const result = await tools[call.name].run(call.arguments);\n    messages.push({ role: \"tool\", id: call.id, content: result });\n  }\n}\n```\n\nThe model asks for something, your code does it, and the result goes back in. The names of the fields change between providers but the shape doesn't.\n\n## So where's the hard part?\n\nEverywhere that isn't the loop:\n\n- **The tools.** Few of them, clearly named, with [errors that say what to do next](/notes/write-the-error-message-for-the-agent-too).\n- **The context.** Everything in `messages` gets sent again every turn. What you leave out matters as much as what you put in.\n- **The checks.** Without something that can say \"no, that's wrong\" it will happily stop at wrong.\n- **The limits.** That `20` is doing important work. So is whatever stops it from running `rm`.\n\nThat third one is where I'd spend my time. Give it a test suite, a type checker, or a page it can open and look at. The loop I'm after looks like this:\n\n![Diagram of a loop: small change, run the checks, read the diff, and back to the start until it's boring](/sample/loop.png)\n\nIf you've got an afternoon, build one. You won't use it, but you'll never be confused by a launch post again."
           }
         },
-        "textContent": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file and a loop. Start with the failures you've already seen Every time the output is wrong, write it down. The input, and what a good answer has to contain. That's a test case. Mine look like this: const cases = [ { input: \"Cancel my order, it hasn't shipped yet\", check: (out) => out.action === \"cancel_order\", }, { input: \"Where is my order? Also, your website is very hard to read on my phone\", check: (out) => out.action === \"track_order\" && out.topics.includes(\"feedback\"), }, ]; for (const { input, check } of cases) { const results = await Promise.all(Array.from({ length: 5 }, () => classify(input))); console.log(results.filter(check).length, \"/ 5\", input); } The one odd thing compared to a normal unit test is running each case more than once. The same input can pass and then fail, so you're looking at a rate and not a green checkmark. Use the dullest check that works What you want to know How to check it Cost Is it valid JSON in the right shape? Schema validation Nothing Did it pick the right option? === Nothing Did it mention the refund policy? A regular expression Nothing Is the tone right? Read ten of them yourself Your lunch break Is the tone right, across thousands? Another model, spot checked by you Money, and some doubt Reach for the bottom row last. A model grading a model is useful, but now you have two things to evaluate. What you get out of it You can change a prompt without crossing your fingers. You can try a cheaper model and know what you're giving up. You've written down what \"good\" means, which was the hard part all along. The file will get messy. That's fine. When it hurts, go look at the platforms, and you'll know exactly what you need from one.",
+        "textContent": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left: const messages = [{ role: \"user\", content: task }]; for (let turn = 0; turn < 20; turn++) { const reply = await callModel({ messages, tools }); messages.push(reply); if (reply.toolCalls.length === 0) return reply.text; for (const call of reply.toolCalls) { const result = await tools[call.name].run(call.arguments); messages.push({ role: \"tool\", id: call.id, content: result }); } } The model asks for something, your code does it, and the result goes back in. The names of the fields change between providers but the shape doesn't. So where's the hard part? Everywhere that isn't the loop: The tools. Few of them, clearly named, with errors that say what to do next. The context. Everything in messages gets sent again every turn. What you leave out matters as much as what you put in. The checks. Without something that can say \"no, that's wrong\" it will happily stop at wrong. The limits. That 20 is doing important work. So is whatever stops it from running rm. That third one is where I'd spend my time. Give it a test suite, a type checker, or a page it can open and look at. The loop I'm after looks like this: Diagram of a loop: small change, run the checks, read the diff, and back to the start until it's boring If you've got an afternoon, build one. You won't use it, but you'll never be confused by a launch post again.",
         "tags": [
-          "evals",
-          "tools",
-          "testing"
+          "agents",
+          "basics"
         ],
-        "publishedAt": "2026-12-18T17:05:00.000Z",
-        "updatedAt": "2026-12-20T16:00:00.000Z"
+        "publishedAt": "2026-12-18T17:05:00.000Z"
       }
     },
     {
-      "uri": "at://did:web:sample.invalid/site.standard.document/3n4ullpxdk22b",
-      "cid": "bafyreisample3n4ullpxdk22b",
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4vdmmqu222b",
+      "cid": "bafyreisample3n4vdmmqu222b",
       "value": {
         "$type": "site.standard.document",
         "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
-        "path": "/notes/ai-chriscoyier-net",
-        "title": "ai.chriscoyier.net",
-        "description": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly…",
+        "path": "/notes/keeping-this-one",
+        "title": "Keeping this one",
+        "description": "A post I want to be able to find again. Search is not kind to things I half remember.",
         "content": {
           "$type": "at.markpub.markdown",
           "flavor": "gfm",
           "text": {
             "$type": "at.markpub.text",
-            "markdown": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly copying the idea."
+            "markdown": "A post I want to be able to find again. Search is not kind to things I half remember."
           }
         },
-        "textContent": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly copying the idea.",
+        "textContent": "A post I want to be able to find again. Search is not kind to things I half remember.",
         "links": {
           "$type": "com.georgerodier.ai.link",
-          "uri": "https://ai.chriscoyier.net/"
+          "uri": "https://x.com/karpathy/status/1886192184808149383"
         },
         "tags": [
-          "blogging"
+          "reading"
         ],
-        "publishedAt": "2026-12-17T13:30:00.000Z"
+        "publishedAt": "2026-12-17T20:40:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4s34silk22b",
+      "cid": "bafyreisample3n4s34silk22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/on-the-watch-list",
+        "title": "On the watch list",
+        "description": "Parking this here until I have the time to sit down with it. If I learn something, the notes will show up here too.",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Parking this here until I have the time to sit down with it.\n\nhttps://www.youtube.com/watch?v=7xTGNNLPyMI\n\nIf I learn something, the notes will show up here too."
+          }
+        },
+        "textContent": "Parking this here until I have the time to sit down with it. https://www.youtube.com/watch?v=7xTGNNLPyMI If I learn something, the notes will show up here too.",
+        "tags": [
+          "video",
+          "learning"
+        ],
+        "publishedAt": "2026-12-16T13:30:00.000Z"
       }
     },
     {
@@ -135,61 +238,8 @@
       }
     },
     {
-      "uri": "at://did:web:sample.invalid/site.standard.document/3n4n77vfz222b",
-      "cid": "bafyreisample3n4n77vfz222b",
-      "value": {
-        "$type": "site.standard.document",
-        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
-        "path": "/notes/llama-cpp",
-        "title": "llama.cpp",
-        "description": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out.",
-        "content": {
-          "$type": "at.markpub.markdown",
-          "flavor": "gfm",
-          "text": {
-            "$type": "at.markpub.text",
-            "markdown": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out."
-          }
-        },
-        "textContent": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out.",
-        "links": {
-          "$type": "com.georgerodier.ai.link",
-          "uri": "https://github.com/ggml-org/llama.cpp"
-        },
-        "tags": [
-          "local-models",
-          "tools"
-        ],
-        "publishedAt": "2026-12-14T15:00:00.000Z"
-      }
-    },
-    {
-      "uri": "at://did:web:sample.invalid/site.standard.document/3n4fgbqbes22b",
-      "cid": "bafyreisample3n4fgbqbes22b",
-      "value": {
-        "$type": "site.standard.document",
-        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
-        "path": "/notes/learn-the-thing-before-you-automate-the-thing",
-        "title": "Learn the thing before you automate the thing",
-        "description": "I wrote a while back about the friction I don't want to lose, and I keep coming back to it: When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of…",
-        "content": {
-          "$type": "at.markpub.markdown",
-          "flavor": "gfm",
-          "text": {
-            "$type": "at.markpub.text",
-            "markdown": "I wrote a while back about [the friction I don't want to lose](https://georgerodier.com/posts/the-friction-i-dont-want-to-lose), and I keep coming back to it:\n\n> When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of learning, because the friction doesn't go away.\n\nSo here's the rule I'm trying out. The first time I hit a new kind of problem, I do it by hand. The second time, I can ask for help. By the third time I know enough to tell whether the help is any good."
-          }
-        },
-        "textContent": "I wrote a while back about the friction I don't want to lose, and I keep coming back to it: When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of learning, because the friction doesn't go away. So here's the rule I'm trying out. The first time I hit a new kind of problem, I do it by hand. The second time, I can ask for help. By the third time I know enough to tell whether the help is any good.",
-        "tags": [
-          "learning"
-        ],
-        "publishedAt": "2026-12-11T12:45:00.000Z"
-      }
-    },
-    {
-      "uri": "at://did:web:sample.invalid/site.standard.document/3n4ay6inck22b",
-      "cid": "bafyreisample3n4ay6inck22b",
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4nkj3x2k22b",
+      "cid": "bafyreisample3n4nkj3x2k22b",
       "value": {
         "$type": "site.standard.document",
         "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
@@ -213,7 +263,140 @@
           "workflow",
           "git"
         ],
-        "publishedAt": "2026-12-09T18:22:00.000Z"
+        "publishedAt": "2026-12-14T18:22:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4jffqss222b",
+      "cid": "bafyreisample3n4jffqss222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/ask-for-the-plan-then-argue-with-it",
+        "title": "Ask for the plan, then argue with it",
+        "description": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide not to do?\n\nHalf the time the plan was fine and I learned something. The other half I just saved myself from reviewing the wrong 400 lines."
+          }
+        },
+        "textContent": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide not to do? Half the time the plan was fine and I learned something. The other half I just saved myself from reviewing the wrong 400 lines.",
+        "tags": [
+          "prompting",
+          "workflow"
+        ],
+        "publishedAt": "2026-12-13T02:40:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4ifbl2ds22b",
+      "cid": "bafyreisample3n4ifbl2ds22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/you-dont-need-an-eval-platform-to-start",
+        "title": "You don't need an eval platform to start",
+        "description": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file and a loop.\n\n## Start with the failures you've already seen\n\nEvery time the output is wrong, write it down. The input, and what a good answer has to contain. That's a test case. Mine look like this:\n\n```js\nconst cases = [\n  {\n    input: \"Cancel my order, it hasn't shipped yet\",\n    check: (out) => out.action === \"cancel_order\",\n  },\n  {\n    input: \"Where is my order? Also, your website is very hard to read on my phone\",\n    check: (out) => out.action === \"track_order\" && out.topics.includes(\"feedback\"),\n  },\n];\n\nfor (const { input, check } of cases) {\n  const results = await Promise.all(Array.from({ length: 5 }, () => classify(input)));\n  console.log(results.filter(check).length, \"/ 5\", input);\n}\n```\n\nThe one odd thing compared to a normal unit test is running each case more than once. The same input can pass and then fail, so you're looking at a rate and not a green checkmark.\n\n## Use the dullest check that works\n\n| What you want to know | How to check it | Cost |\n| --- | --- | --- |\n| Is it valid JSON in the right shape? | Schema validation | Nothing |\n| Did it pick the right option? | `===` | Nothing |\n| Did it mention the refund policy? | A regular expression | Nothing |\n| Is the tone right? | Read ten of them yourself | Your lunch break |\n| Is the tone right, across thousands? | Another model, spot checked by you | Money, and some doubt |\n\nReach for the bottom row last. A model grading a model is useful, but now you have two things to evaluate.\n\n## What you get out of it\n\n1. You can change a prompt without crossing your fingers.\n2. You can try a cheaper model and know what you're giving up.\n3. You've written down what \"good\" means, which was the hard part all along.\n\nThe file will get messy. That's fine. When it hurts, go look at the platforms, and you'll know exactly what you need from one."
+          }
+        },
+        "textContent": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file and a loop. Start with the failures you've already seen Every time the output is wrong, write it down. The input, and what a good answer has to contain. That's a test case. Mine look like this: const cases = [ { input: \"Cancel my order, it hasn't shipped yet\", check: (out) => out.action === \"cancel_order\", }, { input: \"Where is my order? Also, your website is very hard to read on my phone\", check: (out) => out.action === \"track_order\" && out.topics.includes(\"feedback\"), }, ]; for (const { input, check } of cases) { const results = await Promise.all(Array.from({ length: 5 }, () => classify(input))); console.log(results.filter(check).length, \"/ 5\", input); } The one odd thing compared to a normal unit test is running each case more than once. The same input can pass and then fail, so you're looking at a rate and not a green checkmark. Use the dullest check that works What you want to know How to check it Cost Is it valid JSON in the right shape? Schema validation Nothing Did it pick the right option? === Nothing Did it mention the refund policy? A regular expression Nothing Is the tone right? Read ten of them yourself Your lunch break Is the tone right, across thousands? Another model, spot checked by you Money, and some doubt Reach for the bottom row last. A model grading a model is useful, but now you have two things to evaluate. What you get out of it You can change a prompt without crossing your fingers. You can try a cheaper model and know what you're giving up. You've written down what \"good\" means, which was the hard part all along. The file will get messy. That's fine. When it hurts, go look at the platforms, and you'll know exactly what you need from one.",
+        "tags": [
+          "evals",
+          "tools",
+          "testing"
+        ],
+        "publishedAt": "2026-12-12T17:05:00.000Z",
+        "updatedAt": "2026-12-14T16:00:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4fzkndak22b",
+      "cid": "bafyreisample3n4fzkndak22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/ai-chriscoyier-net",
+        "title": "ai.chriscoyier.net",
+        "description": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly copying the idea."
+          }
+        },
+        "textContent": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly copying the idea.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://ai.chriscoyier.net/"
+        },
+        "tags": [
+          "blogging"
+        ],
+        "publishedAt": "2026-12-11T18:30:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4d5e7kz222b",
+      "cid": "bafyreisample3n4d5e7kz222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/llama-cpp",
+        "title": "llama.cpp",
+        "description": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out.",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out."
+          }
+        },
+        "textContent": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://github.com/ggml-org/llama.cpp"
+        },
+        "tags": [
+          "local-models",
+          "tools"
+        ],
+        "publishedAt": "2026-12-10T15:00:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4afdvdus22b",
+      "cid": "bafyreisample3n4afdvdus22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/learn-the-thing-before-you-automate-the-thing",
+        "title": "Learn the thing before you automate the thing",
+        "description": "I wrote a while back about the friction I don't want to lose, and I keep coming back to it: When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "I wrote a while back about [the friction I don't want to lose](https://georgerodier.com/posts/the-friction-i-dont-want-to-lose), and I keep coming back to it:\n\n> When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of learning, because the friction doesn't go away.\n\nSo here's the rule I'm trying out. The first time I hit a new kind of problem, I do it by hand. The second time, I can ask for help. By the third time I know enough to tell whether the help is any good."
+          }
+        },
+        "textContent": "I wrote a while back about the friction I don't want to lose, and I keep coming back to it: When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of learning, because the friction doesn't go away. So here's the rule I'm trying out. The first time I hit a new kind of problem, I do it by hand. The second time, I can ask for help. By the third time I know enough to tell whether the help is any good.",
+        "tags": [
+          "learning"
+        ],
+        "publishedAt": "2026-12-09T12:45:00.000Z"
       }
     },
     {
@@ -267,31 +450,6 @@
           "agents"
         ],
         "publishedAt": "2026-12-05T16:10:00.000Z"
-      }
-    },
-    {
-      "uri": "at://did:web:sample.invalid/site.standard.document/3n3rdo4yhs22b",
-      "cid": "bafyreisample3n3rdo4yhs22b",
-      "value": {
-        "$type": "site.standard.document",
-        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
-        "path": "/notes/an-agent-is-a-loop",
-        "title": "An agent is a loop",
-        "description": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left: The model asks for something, your…",
-        "content": {
-          "$type": "at.markpub.markdown",
-          "flavor": "gfm",
-          "text": {
-            "$type": "at.markpub.text",
-            "markdown": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left:\n\n```ts\nconst messages = [{ role: \"user\", content: task }];\n\nfor (let turn = 0; turn < 20; turn++) {\n  const reply = await callModel({ messages, tools });\n  messages.push(reply);\n\n  if (reply.toolCalls.length === 0) return reply.text;\n\n  for (const call of reply.toolCalls) {\n    const result = await tools[call.name].run(call.arguments);\n    messages.push({ role: \"tool\", id: call.id, content: result });\n  }\n}\n```\n\nThe model asks for something, your code does it, and the result goes back in. The names of the fields change between providers but the shape doesn't.\n\n## So where's the hard part?\n\nEverywhere that isn't the loop:\n\n- **The tools.** Few of them, clearly named, with [errors that say what to do next](/notes/write-the-error-message-for-the-agent-too).\n- **The context.** Everything in `messages` gets sent again every turn. What you leave out matters as much as what you put in.\n- **The checks.** Without something that can say \"no, that's wrong\" it will happily stop at wrong.\n- **The limits.** That `20` is doing important work. So is whatever stops it from running `rm`.\n\nThat third one is where I'd spend my time. Give it a test suite, a type checker, or a page it can open and look at. The loop I'm after looks like this:\n\n![Diagram of a loop: small change, run the checks, read the diff, and back to the start until it's boring](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAACqAgMAAADO/Z3wAAAADFBMVEX///8vLy+zs7N1dXVYhCZgAAAACXBIWXMAAAsSAAALEgHS3X78AAAE4UlEQVR42u3bzWsjZRwH8GeeIS+zMqyHxA0alhzyUoSyl0n2+rR72lssfdJBy/owZVcQFqZdBD2ITyoeigg5NHaEIvXY9aAHF0/CpD15EIZqSw4riPofeC74zDOTpN3MNGtZp6P8vtBOnnZ+00+ftyRtghAEAoFAIBAIBJJEinRmlhOrSBWmMLvzChc2X2QFYAADGMAABjCAAcz/CoM3/c/8H1yanz/y58DgyXmVCsY8DqMM/G+xCzD5ZyrYuaNKZlcgbVJWLjU/IZfHZPjZJiazMecrJGZcVkbletQw+Z1X8TF5xDjak21Umb60GTQr8kMl8txRTT4SY06aFXQNYW1SJjDGFAYfH9xfX9Y7PqbPHpri1hPWfEdbmb405X4zu0SM1zoos/rQ1DpI1ogjPSTD/m/RFSK/HlJ+zGofjsuOd1+ldGqYlAPLPGnl9O6A4422uV2fV6y2s5PZ4tMY029mfifGKzXxK5rbDT2oaejdtbU7FnOiK0ROPvt00fLOlFlPSxE9o3DMdnN5ZTDgKvnWNua0ruu1G0bQ7c887dkWX8phYpR1cVXbMBRX1hjKj/yPu5ukEl0hMswhizvOuEwhu5GY9zEr5fAPAqO4yK7i067bs3Otry/E+INvV2/uE1lzc/8uUh+geygW4zUe27eGPX1SVo7CoP6BwGROAwyr1k67XGCK75GYYcoKTEnOxGqRurKmSH9Cagc17dhh8mp04+2hp0/KojEvbQiMoYwwBU1iDBQ7gTEphJiy6Fi/pizWrPoQ4WHsBPbqSCFOT5+URWIwOvIxmo8hPXGmjxFzJnahZjEbYURT1hSQxv9aIGLviFvaXg51XcfJTMoi54zGZc/UFsRqstrizPkB7w13Ml03ZgvLYvuXENPQgpqG1r2zRh5Nr6bxpufpHy8sPpWrSZapLHI1qVTOmTffkPuMmDOP1nkvcp8JN/csOv5OYPAqqwb7jDyKfcahduzdgaeubK7crn0wLjuO7Bk0N9qEZXF4KxexA4+beTTaiHnY4PLw+kV3lJXwimfLnu8hRK+VosczN1ZThLm+B4/0AAMYwAAGMIABTEwF/CduZsX4zxwc/etRyIs+MQmMxlKEybRThKmZKcIUl1OE6XdShKE0PRhMKU8NRhn9/TENGI1SlhrMtf139+DuADCAAQxgAAMYwAAGMIABDGAAAxjAAAYwgAHMJTE0gfwnMRAIBAKBXCpzlfBlxvjM56tKuYQMVBU39OCell8FohccXkYlhKoTTLKjgsIXjHvBoPR8jCEx+WCMEhuoLxbp5v223lFpdwVV1YUnayv+MNE/51eR3neL7dvrW33SfJAI5vOtQ8vcbc0rh8zzMVbb8zGG/7Yp3WLmdvOrLcseniSC2dXRBjPKyiayJcb1QowYK50vsXpL2eKe3UoE4+QeL7Hql/vuNyGmF2JucDGBj0jdEJgjVk8Gk6EbrN6ng48CDB9hNDFn0M8kmygmhzCrOuIH+xhlgkHfX0XPCIxRxjoWmPoZTEUP5oyR5JzRDvzVpOta20MNXWCcACO6TD9k7YLEmMmsJgfLfeae0tneQfpbAlP0MTW3GewztsQktM+It+Bg4u/A8k07fPR+Hixf+Zgfb771pDZhPPv5oGekCLNjJoZxZ55y/UoeRkAgEAgEAoFAIJBL52/NYHboBuDi6wAAAABJRU5ErkJggg==)\n\nIf you've got an afternoon, build one. You won't use it, but you'll never be confused by a launch post again."
-          }
-        },
-        "textContent": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left: const messages = [{ role: \"user\", content: task }]; for (let turn = 0; turn < 20; turn++) { const reply = await callModel({ messages, tools }); messages.push(reply); if (reply.toolCalls.length === 0) return reply.text; for (const call of reply.toolCalls) { const result = await tools[call.name].run(call.arguments); messages.push({ role: \"tool\", id: call.id, content: result }); } } The model asks for something, your code does it, and the result goes back in. The names of the fields change between providers but the shape doesn't. So where's the hard part? Everywhere that isn't the loop: The tools. Few of them, clearly named, with errors that say what to do next. The context. Everything in messages gets sent again every turn. What you leave out matters as much as what you put in. The checks. Without something that can say \"no, that's wrong\" it will happily stop at wrong. The limits. That 20 is doing important work. So is whatever stops it from running rm. That third one is where I'd spend my time. Give it a test suite, a type checker, or a page it can open and look at. The loop I'm after looks like this: Diagram of a loop: small change, run the checks, read the diff, and back to the start until it's boring If you've got an afternoon, build one. You won't use it, but you'll never be confused by a launch post again.",
-        "tags": [
-          "agents",
-          "basics"
-        ],
-        "publishedAt": "2026-12-03T13:05:00.000Z"
       }
     },
     {
@@ -402,36 +560,6 @@
           "prompting"
         ],
         "publishedAt": "2026-11-23T17:40:00.000Z"
-      }
-    },
-    {
-      "uri": "at://did:web:sample.invalid/site.standard.document/3n2qs37n3s22b",
-      "cid": "bafyreisample3n2qs37n3s22b",
-      "value": {
-        "$type": "site.standard.document",
-        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
-        "path": "/notes/playwrights-aria-snapshots",
-        "title": "Playwright's aria snapshots",
-        "description": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML. If the snapshot makes no sense, that's…",
-        "content": {
-          "$type": "at.markpub.markdown",
-          "flavor": "gfm",
-          "text": {
-            "$type": "at.markpub.text",
-            "markdown": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML.\n\nIf the snapshot makes no sense, that's not a problem with the model. That's what someone using a screen reader gets."
-          }
-        },
-        "textContent": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML. If the snapshot makes no sense, that's not a problem with the model. That's what someone using a screen reader gets.",
-        "links": {
-          "$type": "com.georgerodier.ai.link",
-          "uri": "https://playwright.dev/docs/aria-snapshots"
-        },
-        "tags": [
-          "testing",
-          "tools",
-          "accessibility"
-        ],
-        "publishedAt": "2026-11-20T14:25:00.000Z"
       }
     },
     {

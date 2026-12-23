@@ -68,16 +68,19 @@ export function openStore({ site, account, scope }: Config): Store {
       throw error instanceof TokenRefreshError ? expired() : error;
     });
 
-  async function post(method: string, body: Record<string, unknown>) {
+  async function send(method: string, body: BodyInit, type: string) {
     const session = await currentSession();
     const response = await new OAuthUserAgent(session).handle(`/xrpc/com.atproto.repo.${method}`, {
       method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ repo: did, ...body }),
+      headers: { "content-type": type },
+      body,
     });
     if (response.status === 401) throw expired();
     return parse(response);
   }
+
+  const post = (method: string, body: Record<string, unknown>) =>
+    send(method, JSON.stringify({ repo: did, ...body }), "application/json");
 
   async function savePublication() {
     const uri = publicationUri(did);
@@ -112,6 +115,7 @@ export function openStore({ site, account, scope }: Config): Store {
       if (!isLocal && location.origin !== site.url) throw new Error(`this copy is set up for ${site.url}`);
       const target = { type: "account", identifier: did } as const;
       location.assign(await createAuthorizationUrl({ target, scope, state: location.hash }));
+      return new Promise(() => {});
     },
     signOut: () => signOut(did),
     list: () => list(DOCUMENT),
@@ -123,5 +127,6 @@ export function openStore({ site, account, scope }: Config): Store {
     async remove(rkey, swapRecord) {
       await post("deleteRecord", { collection: DOCUMENT, rkey, swapRecord });
     },
+    upload: async (file) => (await send("uploadBlob", file, file.type)).blob,
   };
 }

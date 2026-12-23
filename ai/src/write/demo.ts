@@ -1,22 +1,24 @@
 import { DOCUMENT, recordKey, type AtRecord } from "../lib/post.ts";
+import sample from "../sample/records.json";
 import { Conflict, storage, type Config, type Store } from "./store.ts";
 
-const KEY = "write:demo";
+const RECORDS = "write:demo";
+const SESSION = "write:demo-session";
 
-export function openStore({ did, sample }: Config): Store {
-  const read = (): AtRecord[] => JSON.parse(storage.getItem(KEY) ?? "null") ?? sample;
+export function openStore({ did }: Config): Store {
+  const read = (): AtRecord[] => JSON.parse(storage.getItem(RECORDS) ?? "null") ?? sample.records;
   const without = (key: string, cid: string | null) => {
     const records = read();
     const current = records.find((record) => recordKey(record.uri) === key);
     if ((current?.cid ?? null) !== cid) throw new Conflict();
     return records.filter((record) => record !== current);
   };
-  const write = (records: AtRecord[]) => storage.setItem(KEY, JSON.stringify(records));
+  const write = (records: AtRecord[]) => storage.setItem(RECORDS, JSON.stringify(records));
 
   return {
-    resume: async () => true,
-    signIn: async () => {},
-    signOut: async () => {},
+    resume: async () => storage.getItem(SESSION) !== null,
+    signIn: async () => storage.setItem(SESSION, ""),
+    signOut: async () => storage.removeItem(SESSION),
     list: async () => read(),
     async save(key, value, cid) {
       const record = { uri: `at://${did}/${DOCUMENT}/${key}`, cid: String(Math.random()), value };
