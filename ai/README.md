@@ -19,6 +19,7 @@ Every field is optional, as long as there's a note or a link. Without a title, t
 - **Prompts and code:** select text and press Prompt or Code, or write a fence such as ` ```prompt ` or ` ```ts `. Readers get a Copy button.
 - **Images:** choose, paste or drop them. Location and camera details are removed. `![Description](address "Caption")` adds a caption.
 - **YouTube, X and Bluesky:** put the address on a line of its own, or in the link field.
+- **Sharing:** every note gets its own picture for social sites, drawn when the site builds.
 - **Other pages:** drag the bookmarklet under Settings to your bookmarks bar to start a note about the page you're on. A phone shortcut can open `/write?link=…&title=…&note=…` to do the same.
 
 ## Know this

@@ -2,8 +2,8 @@
 import { site } from "../config.ts";
 import { account } from "../lib/pds.ts";
 
-type Props = { title?: string; description?: string };
-const { title, description = site.description } = Astro.props;
+type Props = { title?: string; description?: string; card?: string };
+const { title, description = site.description, card = "/social-card.png" } = Astro.props;
 ---
 
 <!doctype html>
@@ -16,6 +16,12 @@ const { title, description = site.description } = Astro.props;
     <link rel="icon" href="/favicon.svg" />
     <link rel="alternate" type="application/rss+xml" title={site.title} href="/rss.xml" />
     <meta property="og:site_name" content={site.title} />
+    <meta property="og:title" content={title ?? site.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(card, site.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
     {!account && <meta name="robots" content="noindex" />}
     <slot name="head" />
     <style is:inline>
@@ -46,7 +52,7 @@ const { title, description = site.description } = Astro.props;
       .code button:not([hidden]) { all: unset; color: CanvasText; cursor: pointer; padding: 0.75rem 1rem; margin: -0.75rem -1rem; }
       .code button:focus-visible { outline: revert; }
       .code pre { margin: 0; padding: 0.5rem 1rem 1rem; }
-      .prompt, .prompt code { font: inherit; white-space: pre-wrap; }
+      .prompt { white-space: pre-wrap; }
 
       .youtube a[data-player] { display: block; position: relative; }
       .youtube a[data-player]::after {

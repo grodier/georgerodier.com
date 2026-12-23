@@ -27,7 +27,7 @@ let notice: [text: string, url?: string] = [""];
 
 const posts = () => toPosts(records, did);
 
-// Views. The URL hash is empty for the list, "new", or the key of the note being edited.
+// Views. The URL hash is empty for the list, "new", "settings", or the key of the note being edited.
 
 const keyInUrl = () => location.hash.slice(1);
 
@@ -38,8 +38,10 @@ function route() {
   const key = keyInUrl();
   element("signed-out").hidden = signedIn;
   element("list").hidden = !signedIn || key !== "";
-  element("editor").hidden = !signedIn || key === "";
+  element("settings").hidden = !signedIn || key !== "settings";
+  element("editor").hidden = !signedIn || key === "" || key === "settings";
   if (!signedIn) emptyPage();
+  else if (key === "settings") showHook();
   else if (key) openEditor(key);
   else showList();
 }
@@ -57,7 +59,6 @@ function showList(text?: string, url?: string) {
   if (text) notice = [text, url];
   if (keyInUrl()) return location.replace("#"); // Calls route() again.
   if (text) return route();
-  showHook();
 
   const item = (key: string, title: string, about = "") => {
     const item = document.createElement("li");

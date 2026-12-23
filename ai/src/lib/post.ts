@@ -98,7 +98,7 @@ export function newPath(title: string, taken: string[]) {
   return path;
 }
 
-function shorten(text: string, limit: number) {
+export function shorten(text: string, limit: number) {
   const characters = [...text];
   if (characters.length <= limit) return text;
   return `${characters.slice(0, limit - 1).join("").replace(/\s+\S*$/, "")}…`;

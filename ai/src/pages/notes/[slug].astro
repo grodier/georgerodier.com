@@ -12,12 +12,10 @@ const description = post.description || post.title;
 const url = new URL(post.path, site.url).href;
 ---
 
-<Base title={post.title} description={description}>
+<Base title={post.title} description={description} card={`${post.path}.png`}>
   <Fragment slot="head">
     <link rel="canonical" href={url} />
     <link rel="site.standard.document" href={post.uri} />
-    <meta property="og:title" content={post.title} />
-    <meta property="og:description" content={description} />
     <meta property="og:url" content={url} />
     <meta property="og:type" content="article" />
   </Fragment>

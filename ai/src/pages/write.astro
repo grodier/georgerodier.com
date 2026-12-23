@@ -26,23 +26,7 @@ const bookmarklet = `javascript:void open("${site.url}/write?"+new URLSearchPara
 
   <section id="list" hidden>
     {!account && <p>Demo: nothing leaves this browser.</p>}
-    <p><a href="#new">New note</a></p>
-    <details>
-      <summary>{account ? `Signed in as @${account.handle}` : "Signed in to the demo"} (settings, sign out)</summary>
-      <button type="button" id="sign-out">Sign out</button>
-      <p>
-        <a href={bookmarklet}>Note this page</a>: drag this link to your bookmarks bar. Click it on any
-        page to start a draft with that page's address, title and the text you selected.
-      </p>
-      <label>
-        Rebuild address
-        <input id="hook" type="url" pattern="https://.+" title="An https:// address" autocomplete="off" />
-      </label>
-      <p>
-        Cloudflare calls this a deploy hook. It's called after every change so the site rebuilds, and
-        it's kept in this browser only.
-      </p>
-    </details>
+    <p><a href="#new">New note</a> <a href="#settings">Settings</a></p>
     <section>
       <h2>Drafts</h2>
       <ul id="drafts"></ul>
@@ -51,6 +35,27 @@ const bookmarklet = `javascript:void open("${site.url}/write?"+new URLSearchPara
       <h2>Published</h2>
       <ul id="posts"></ul>
     </section>
+  </section>
+
+  <section id="settings" hidden>
+    <p><a href="#">All notes</a></p>
+    <h1>Settings</h1>
+    <label>
+      Rebuild address
+      <input id="hook" type="url" pattern="https://.+" title="An https:// address" autocomplete="off" />
+    </label>
+    <p>
+      Cloudflare calls this a deploy hook. It's called after every change so the site rebuilds, and it's
+      kept in this browser only.
+    </p>
+    <h2>Start a note from any page</h2>
+    <p>
+      Drag this link to your bookmarks bar: <a href={bookmarklet}>Note this page</a>. Click it on any page
+      to start a draft with that page's address, title and the text you selected.
+    </p>
+    <h2>Account</h2>
+    <p>{account ? `Signed in as @${account.handle}.` : "Signed in to the demo."}</p>
+    <button type="button" id="sign-out">Sign out</button>
   </section>
 
   <section id="editor" hidden>
@@ -111,6 +116,7 @@ const bookmarklet = `javascript:void open("${site.url}/write?"+new URLSearchPara
   [aria-pressed="true"]::before { content: "✓ "; }
   #list li { padding: 0.5em 0; }
   li a, section > p > a, summary { padding: 0.8em 0; }
+  section > p > a + a { margin-left: 1em; }
   #used-tags { margin-bottom: 1em; }
   ::placeholder { color: inherit; opacity: 0.7; }
 </style>
