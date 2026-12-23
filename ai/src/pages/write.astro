@@ -1,0 +1,91 @@
+---
+import { site } from "../config.ts";
+import { account, SAMPLE_DID } from "../lib/pds.ts";
+import sample from "../sample/records.json";
+import Base from "../layouts/Base.astro";
+import { clientMetadata } from "../write/client.ts";
+import type { Config } from "../write/store.ts";
+
+const config: Config = {
+  site,
+  account,
+  did: account?.did ?? SAMPLE_DID,
+  scope: clientMetadata.scope,
+  sample: account ? [] : sample.records,
+};
+---
+
+<Base title="Write">
+  <meta slot="head" name="robots" content="noindex" />
+
+  {!account && <p>Demo: nothing leaves this browser.</p>}
+  <p id="status" role="status" data-config={JSON.stringify(config)}></p>
+
+  <section id="signed-out" hidden>
+    <button type="button" id="sign-in">Sign in as @{account?.handle}</button>
+  </section>
+
+  <section id="list" hidden>
+    <p><a href="#new" id="new"></a></p>
+    <details>
+      <summary>Settings</summary>
+      <label>
+        Rebuild address
+        <input id="hook" type="url" pattern="https://.+" title="An https:// address" autocomplete="off" />
+      </label>
+      <p>
+        Cloudflare calls this a deploy hook. It's called after every change so the site rebuilds, and
+        it's kept in this browser only.
+      </p>
+      {account && <button type="button" id="sign-out">Sign out</button>}
+    </details>
+    <ul id="posts"></ul>
+  </section>
+
+  <section id="editor" hidden>
+    <p><a href="#">All notes</a></p>
+    <p id="restored" hidden>
+      <span></span>{" "}
+      <button type="button" id="discard">Discard</button>
+    </p>
+    <form id="form">
+      <fieldset id="fields">
+        <label>Title <input name="title" required maxlength="500" autocomplete="off" /></label>
+        <label>
+          Link (optional)
+          <input name="link" type="url" pattern="[Hh][Tt][Tt][Pp][Ss]?://.+" title="An http:// or https:// address" autocomplete="off" />
+        </label>
+        <label>Note (Markdown) <textarea name="body" rows="12"></textarea></label>
+        <label>Tags (separated by commas) <input name="tags" autocapitalize="none" autocomplete="off" /></label>
+        <details id="preview">
+          <summary>Preview</summary>
+          <div></div>
+        </details>
+        <!-- Not a submit button: Enter in a text field would publish by accident. -->
+        <button type="button" id="save">Publish</button>
+        <button type="button" id="delete">Delete</button>
+      </fieldset>
+    </form>
+  </section>
+
+  <dialog id="confirm">
+    <p></p>
+    <button type="button" id="yes"></button>
+    <button type="button" id="no" autofocus>Cancel</button>
+  </dialog>
+</Base>
+
+<script>
+  import "../write/main.ts";
+</script>
+
+<style is:global>
+  #status { position: sticky; top: 0; background: Canvas; }
+  #status:not(:empty) { padding: 0.5em 0; }
+  fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+  label { display: block; margin: 1em 0; }
+  input, textarea, button { font: inherit; padding: 0.5em; }
+  input, textarea { box-sizing: border-box; display: block; width: 100%; }
+  button { margin-right: 0.5em; }
+  li, summary { padding: 0.4em 0; }
+</style>

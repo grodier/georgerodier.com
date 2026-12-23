@@ -1,0 +1,14 @@
+---
+import type { Post } from "../lib/post.ts";
+import { formatDate } from "./date.ts";
+
+type Props = { posts: Post[] };
+---
+
+<ul>
+  {Astro.props.posts.map(({ path, title, publishedAt }) => (
+    <li>
+      <a href={path}>{title}</a>, <time datetime={publishedAt}>{formatDate(publishedAt)}</time>
+    </li>
+  ))}
+</ul>

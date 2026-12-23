@@ -1,0 +1,711 @@
+{
+  "records": [
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n5babgjf222b",
+      "cid": "bafyreisample3n5babgjf222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/private-data-untrusted-content-and-a-way-out",
+        "title": "Private data, untrusted content, and a way out",
+        "description": "Simon Willison calls it the lethal trifecta: an agent that can read your private data, is exposed to content someone else wrote, and has a way to send information out. Put all three together and…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Simon Willison calls it the lethal trifecta: an agent that can read your private data, is exposed to content someone else wrote, and has a way to send information out. Put all three together and you've built a way to steal from yourself.\n\nWhat I like about this framing is that it's a design question and not a prompting question. You don't fix it with a sternly worded system prompt. You fix it by taking one of the three away."
+          }
+        },
+        "textContent": "Simon Willison calls it the lethal trifecta: an agent that can read your private data, is exposed to content someone else wrote, and has a way to send information out. Put all three together and you've built a way to steal from yourself. What I like about this framing is that it's a design question and not a prompting question. You don't fix it with a sternly worded system prompt. You fix it by taking one of the three away.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+        },
+        "tags": [
+          "security",
+          "agents"
+        ],
+        "publishedAt": "2026-12-22T14:12:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n55j54is222b",
+      "cid": "bafyreisample3n55j54is222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/ask-for-the-plan-then-argue-with-it",
+        "title": "Ask for the plan, then argue with it",
+        "description": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide not to do?\n\nHalf the time the plan was fine and I learned something. The other half I just saved myself from reviewing the wrong 400 lines."
+          }
+        },
+        "textContent": "The most useful thing I do with a coding agent happens before it writes any code. I ask for a plan, and then I push back on it. Why that file? What happens if the request fails? What did you decide not to do? Half the time the plan was fine and I learned something. The other half I just saved myself from reviewing the wrong 400 lines.",
+        "tags": [
+          "prompting",
+          "workflow"
+        ],
+        "publishedAt": "2026-12-21T02:40:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4xi33sts22b",
+      "cid": "bafyreisample3n4xi33sts22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/you-dont-need-an-eval-platform-to-start",
+        "title": "You don't need an eval platform to start",
+        "description": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file and a loop.\n\n## Start with the failures you've already seen\n\nEvery time the output is wrong, write it down. The input, and what a good answer has to contain. That's a test case. Mine look like this:\n\n```js\nconst cases = [\n  {\n    input: \"Cancel my order, it hasn't shipped yet\",\n    check: (out) => out.action === \"cancel_order\",\n  },\n  {\n    input: \"Where is my order? Also, your website is very hard to read on my phone\",\n    check: (out) => out.action === \"track_order\" && out.topics.includes(\"feedback\"),\n  },\n];\n\nfor (const { input, check } of cases) {\n  const results = await Promise.all(Array.from({ length: 5 }, () => classify(input)));\n  console.log(results.filter(check).length, \"/ 5\", input);\n}\n```\n\nThe one odd thing compared to a normal unit test is running each case more than once. The same input can pass and then fail, so you're looking at a rate and not a green checkmark.\n\n## Use the dullest check that works\n\n| What you want to know | How to check it | Cost |\n| --- | --- | --- |\n| Is it valid JSON in the right shape? | Schema validation | Nothing |\n| Did it pick the right option? | `===` | Nothing |\n| Did it mention the refund policy? | A regular expression | Nothing |\n| Is the tone right? | Read ten of them yourself | Your lunch break |\n| Is the tone right, across thousands? | Another model, spot checked by you | Money, and some doubt |\n\nReach for the bottom row last. A model grading a model is useful, but now you have two things to evaluate.\n\n## What you get out of it\n\n1. You can change a prompt without crossing your fingers.\n2. You can try a cheaper model and know what you're giving up.\n3. You've written down what \"good\" means, which was the hard part all along.\n\nThe file will get messy. That's fine. When it hurts, go look at the platforms, and you'll know exactly what you need from one."
+          }
+        },
+        "textContent": "Evals sound like something you need a team, a vendor, and a dashboard for. You might get there eventually. But if you're a developer adding one LLM feature to one product, you can start with a file and a loop. Start with the failures you've already seen Every time the output is wrong, write it down. The input, and what a good answer has to contain. That's a test case. Mine look like this: const cases = [ { input: \"Cancel my order, it hasn't shipped yet\", check: (out) => out.action === \"cancel_order\", }, { input: \"Where is my order? Also, your website is very hard to read on my phone\", check: (out) => out.action === \"track_order\" && out.topics.includes(\"feedback\"), }, ]; for (const { input, check } of cases) { const results = await Promise.all(Array.from({ length: 5 }, () => classify(input))); console.log(results.filter(check).length, \"/ 5\", input); } The one odd thing compared to a normal unit test is running each case more than once. The same input can pass and then fail, so you're looking at a rate and not a green checkmark. Use the dullest check that works What you want to know How to check it Cost Is it valid JSON in the right shape? Schema validation Nothing Did it pick the right option? === Nothing Did it mention the refund policy? A regular expression Nothing Is the tone right? Read ten of them yourself Your lunch break Is the tone right, across thousands? Another model, spot checked by you Money, and some doubt Reach for the bottom row last. A model grading a model is useful, but now you have two things to evaluate. What you get out of it You can change a prompt without crossing your fingers. You can try a cheaper model and know what you're giving up. You've written down what \"good\" means, which was the hard part all along. The file will get messy. That's fine. When it hurts, go look at the platforms, and you'll know exactly what you need from one.",
+        "tags": [
+          "evals",
+          "tools",
+          "testing"
+        ],
+        "publishedAt": "2026-12-18T17:05:00.000Z",
+        "updatedAt": "2026-12-20T16:00:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4ullpxdk22b",
+      "cid": "bafyreisample3n4ullpxdk22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/ai-chriscoyier-net",
+        "title": "ai.chriscoyier.net",
+        "description": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly copying the idea."
+          }
+        },
+        "textContent": "Chris Coyier keeps his AI notes on their own subdomain, away from the main blog. I like that a lot. It gives the topic a home, and it lets everyone who is tired of the topic opt out. I'm shamelessly copying the idea.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://ai.chriscoyier.net/"
+        },
+        "tags": [
+          "blogging"
+        ],
+        "publishedAt": "2026-12-17T13:30:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4qesq7gk22b",
+      "cid": "bafyreisample3n4qesq7gk22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/write-the-error-message-for-the-agent-too",
+        "title": "Write the error message for the agent too",
+        "description": "If an agent is going to call your tool, the error message is part of the prompt. Invalid input gets you a second guess. date must be YYYY-MM-DD, got \"tomorrow\" gets you a second attempt that works.…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "If an agent is going to call your tool, the error message is part of the prompt. `Invalid input` gets you a second guess. `date must be YYYY-MM-DD, got \"tomorrow\"` gets you a second attempt that works.\n\nIt turns out this is also just how you should write error messages for people."
+          }
+        },
+        "textContent": "If an agent is going to call your tool, the error message is part of the prompt. Invalid input gets you a second guess. date must be YYYY-MM-DD, got \"tomorrow\" gets you a second attempt that works. It turns out this is also just how you should write error messages for people.",
+        "tags": [
+          "tools",
+          "agents"
+        ],
+        "publishedAt": "2026-12-15T21:18:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4n77vfz222b",
+      "cid": "bafyreisample3n4n77vfz222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/llama-cpp",
+        "title": "llama.cpp",
+        "description": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out.",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out."
+          }
+        },
+        "textContent": "Running a model on your own machine is worth doing once even if you never do it again. It takes the mystery out of it. There's a file, there's a program that reads the file, and words come out.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://github.com/ggml-org/llama.cpp"
+        },
+        "tags": [
+          "local-models",
+          "tools"
+        ],
+        "publishedAt": "2026-12-14T15:00:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4fgbqbes22b",
+      "cid": "bafyreisample3n4fgbqbes22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/learn-the-thing-before-you-automate-the-thing",
+        "title": "Learn the thing before you automate the thing",
+        "description": "I wrote a while back about the friction I don't want to lose, and I keep coming back to it: When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "I wrote a while back about [the friction I don't want to lose](https://georgerodier.com/posts/the-friction-i-dont-want-to-lose), and I keep coming back to it:\n\n> When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of learning, because the friction doesn't go away.\n\nSo here's the rule I'm trying out. The first time I hit a new kind of problem, I do it by hand. The second time, I can ask for help. By the third time I know enough to tell whether the help is any good."
+          }
+        },
+        "textContent": "I wrote a while back about the friction I don't want to lose, and I keep coming back to it: When you delegate most of the problem to an LLM, you get to a solution faster only at the expense of learning, because the friction doesn't go away. So here's the rule I'm trying out. The first time I hit a new kind of problem, I do it by hand. The second time, I can ask for help. By the third time I know enough to tell whether the help is any good.",
+        "tags": [
+          "learning"
+        ],
+        "publishedAt": "2026-12-11T12:45:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n4ay6inck22b",
+      "cid": "bafyreisample3n4ay6inck22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/git-worktrees",
+        "title": "Git worktrees",
+        "description": "A git feature I ignored for years and now use most days. One repo, several working directories, each on its own branch. An agent can make a mess in one while I keep working in another. When it's…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "A git feature I ignored for years and now use most days. One repo, several working directories, each on its own branch. An agent can make a mess in one while I keep working in another.\n\n```sh\ngit worktree add ../app-search -b search\n```\n\nWhen it's done, or when I give up on it, `git worktree remove ../app-search` and it's like it never happened."
+          }
+        },
+        "textContent": "A git feature I ignored for years and now use most days. One repo, several working directories, each on its own branch. An agent can make a mess in one while I keep working in another. git worktree add ../app-search -b search When it's done, or when I give up on it, git worktree remove ../app-search and it's like it never happened.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://git-scm.com/docs/git-worktree"
+        },
+        "tags": [
+          "workflow",
+          "git"
+        ],
+        "publishedAt": "2026-12-09T18:22:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n463uigxk22b",
+      "cid": "bafyreisample3n463uigxk22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/small-diffs-still-win",
+        "title": "Small diffs still win",
+        "description": "We knew this before LLMs. Nobody reviews a 2,000 line pull request, they just approve it. The only thing that's changed is how cheap it is to produce one. If I wouldn't send it to a coworker, I…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "We knew this before LLMs. Nobody reviews a 2,000 line pull request, they just approve it. The only thing that's changed is how cheap it is to produce one.\n\nIf I wouldn't send it to a coworker, I shouldn't accept it from an agent."
+          }
+        },
+        "textContent": "We knew this before LLMs. Nobody reviews a 2,000 line pull request, they just approve it. The only thing that's changed is how cheap it is to produce one. If I wouldn't send it to a coworker, I shouldn't accept it from an agent.",
+        "tags": [
+          "code-review",
+          "workflow"
+        ],
+        "publishedAt": "2026-12-08T14:50:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n3wowrp3k22b",
+      "cid": "bafyreisample3n3wowrp3k22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/building-effective-agents",
+        "title": "Building effective agents",
+        "description": "Still the piece I send people who ask where to start with agents. The advice I took from it is to find the simplest thing that could work and only add complexity when you can show it helps. Which is…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Still the piece I send people who ask where to start with agents. The advice I took from it is to find the simplest thing that could work and only add complexity when you can show it helps. Which is good advice for anything we build, not just agents."
+          }
+        },
+        "textContent": "Still the piece I send people who ask where to start with agents. The advice I took from it is to find the simplest thing that could work and only add complexity when you can show it helps. Which is good advice for anything we build, not just agents.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://www.anthropic.com/engineering/building-effective-agents"
+        },
+        "tags": [
+          "agents"
+        ],
+        "publishedAt": "2026-12-05T16:10:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n3rdo4yhs22b",
+      "cid": "bafyreisample3n3rdo4yhs22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/an-agent-is-a-loop",
+        "title": "An agent is a loop",
+        "description": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left: The model asks for something, your…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left:\n\n```ts\nconst messages = [{ role: \"user\", content: task }];\n\nfor (let turn = 0; turn < 20; turn++) {\n  const reply = await callModel({ messages, tools });\n  messages.push(reply);\n\n  if (reply.toolCalls.length === 0) return reply.text;\n\n  for (const call of reply.toolCalls) {\n    const result = await tools[call.name].run(call.arguments);\n    messages.push({ role: \"tool\", id: call.id, content: result });\n  }\n}\n```\n\nThe model asks for something, your code does it, and the result goes back in. The names of the fields change between providers but the shape doesn't.\n\n## So where's the hard part?\n\nEverywhere that isn't the loop:\n\n- **The tools.** Few of them, clearly named, with [errors that say what to do next](/notes/write-the-error-message-for-the-agent-too).\n- **The context.** Everything in `messages` gets sent again every turn. What you leave out matters as much as what you put in.\n- **The checks.** Without something that can say \"no, that's wrong\" it will happily stop at wrong.\n- **The limits.** That `20` is doing important work. So is whatever stops it from running `rm`.\n\nThat third one is where I'd spend my time. Give it a test suite, a type checker, or a page it can open and look at. The loop I'm after looks like this:\n\n![Diagram of a loop: small change, run the checks, read the diff, and back to the start until it's boring](data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAACqAgMAAADO/Z3wAAAADFBMVEX///8vLy+zs7N1dXVYhCZgAAAACXBIWXMAAAsSAAALEgHS3X78AAAE4UlEQVR42u3bzWsjZRwH8GeeIS+zMqyHxA0alhzyUoSyl0n2+rR72lssfdJBy/owZVcQFqZdBD2ITyoeigg5NHaEIvXY9aAHF0/CpD15EIZqSw4riPofeC74zDOTpN3MNGtZp6P8vtBOnnZ+00+ftyRtghAEAoFAIBAIBJJEinRmlhOrSBWmMLvzChc2X2QFYAADGMAABjCAAcz/CoM3/c/8H1yanz/y58DgyXmVCsY8DqMM/G+xCzD5ZyrYuaNKZlcgbVJWLjU/IZfHZPjZJiazMecrJGZcVkbletQw+Z1X8TF5xDjak21Umb60GTQr8kMl8txRTT4SY06aFXQNYW1SJjDGFAYfH9xfX9Y7PqbPHpri1hPWfEdbmb405X4zu0SM1zoos/rQ1DpI1ogjPSTD/m/RFSK/HlJ+zGofjsuOd1+ldGqYlAPLPGnl9O6A4422uV2fV6y2s5PZ4tMY029mfifGKzXxK5rbDT2oaejdtbU7FnOiK0ROPvt00fLOlFlPSxE9o3DMdnN5ZTDgKvnWNua0ruu1G0bQ7c887dkWX8phYpR1cVXbMBRX1hjKj/yPu5ukEl0hMswhizvOuEwhu5GY9zEr5fAPAqO4yK7i067bs3Otry/E+INvV2/uE1lzc/8uUh+geygW4zUe27eGPX1SVo7CoP6BwGROAwyr1k67XGCK75GYYcoKTEnOxGqRurKmSH9Cagc17dhh8mp04+2hp0/KojEvbQiMoYwwBU1iDBQ7gTEphJiy6Fi/pizWrPoQ4WHsBPbqSCFOT5+URWIwOvIxmo8hPXGmjxFzJnahZjEbYURT1hSQxv9aIGLviFvaXg51XcfJTMoi54zGZc/UFsRqstrizPkB7w13Ml03ZgvLYvuXENPQgpqG1r2zRh5Nr6bxpufpHy8sPpWrSZapLHI1qVTOmTffkPuMmDOP1nkvcp8JN/csOv5OYPAqqwb7jDyKfcahduzdgaeubK7crn0wLjuO7Bk0N9qEZXF4KxexA4+beTTaiHnY4PLw+kV3lJXwimfLnu8hRK+VosczN1ZThLm+B4/0AAMYwAAGMIABTEwF/CduZsX4zxwc/etRyIs+MQmMxlKEybRThKmZKcIUl1OE6XdShKE0PRhMKU8NRhn9/TENGI1SlhrMtf139+DuADCAAQxgAAMYwAAGMIABDGAAAxjAAAYwgAHMJTE0gfwnMRAIBAKBXCpzlfBlxvjM56tKuYQMVBU39OCell8FohccXkYlhKoTTLKjgsIXjHvBoPR8jCEx+WCMEhuoLxbp5v223lFpdwVV1YUnayv+MNE/51eR3neL7dvrW33SfJAI5vOtQ8vcbc0rh8zzMVbb8zGG/7Yp3WLmdvOrLcseniSC2dXRBjPKyiayJcb1QowYK50vsXpL2eKe3UoE4+QeL7Hql/vuNyGmF2JucDGBj0jdEJgjVk8Gk6EbrN6ng48CDB9hNDFn0M8kmygmhzCrOuIH+xhlgkHfX0XPCIxRxjoWmPoZTEUP5oyR5JzRDvzVpOta20MNXWCcACO6TD9k7YLEmMmsJgfLfeae0tneQfpbAlP0MTW3GewztsQktM+It+Bg4u/A8k07fPR+Hixf+Zgfb771pDZhPPv5oGekCLNjJoZxZ55y/UoeRkAgEAgEAoFAIJBL52/NYHboBuDi6wAAAABJRU5ErkJggg==)\n\nIf you've got an afternoon, build one. You won't use it, but you'll never be confused by a launch post again."
+          }
+        },
+        "textContent": "Agents get talked about like they're a new kind of creature. It helped me a lot to write one. Take away the product around it and here is about all that's left: const messages = [{ role: \"user\", content: task }]; for (let turn = 0; turn < 20; turn++) { const reply = await callModel({ messages, tools }); messages.push(reply); if (reply.toolCalls.length === 0) return reply.text; for (const call of reply.toolCalls) { const result = await tools[call.name].run(call.arguments); messages.push({ role: \"tool\", id: call.id, content: result }); } } The model asks for something, your code does it, and the result goes back in. The names of the fields change between providers but the shape doesn't. So where's the hard part? Everywhere that isn't the loop: The tools. Few of them, clearly named, with errors that say what to do next. The context. Everything in messages gets sent again every turn. What you leave out matters as much as what you put in. The checks. Without something that can say \"no, that's wrong\" it will happily stop at wrong. The limits. That 20 is doing important work. So is whatever stops it from running rm. That third one is where I'd spend my time. Give it a test suite, a type checker, or a page it can open and look at. The loop I'm after looks like this: Diagram of a loop: small change, run the checks, read the diff, and back to the start until it's boring If you've got an afternoon, build one. You won't use it, but you'll never be confused by a launch post again.",
+        "tags": [
+          "agents",
+          "basics"
+        ],
+        "publishedAt": "2026-12-03T13:05:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n3myapwzk22b",
+      "cid": "bafyreisample3n3myapwzk22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/heres-how-i-use-llms-to-help-me-write-code",
+        "title": "Here's how I use LLMs to help me write code",
+        "description": "Simon Willison again (there's a theme). It's the practical details that make this one worth your time: managing context, asking for options first, and testing what comes back. No hype and no doom,…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Simon Willison again (there's a theme). It's the practical details that make this one worth your time: managing context, asking for options first, and testing what comes back. No hype and no doom, just someone who does this a lot writing down how."
+          }
+        },
+        "textContent": "Simon Willison again (there's a theme). It's the practical details that make this one worth your time: managing context, asking for options first, and testing what comes back. No hype and no doom, just someone who does this a lot writing down how.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://simonwillison.net/2025/Mar/11/using-llms-for-code/"
+        },
+        "tags": [
+          "workflow",
+          "prompting"
+        ],
+        "publishedAt": "2026-12-01T19:30:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n3eylydtc22b",
+      "cid": "bafyreisample3n3eylydtc22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/structured-output-is-an-old-idea-and-a-good-one",
+        "title": "Structured output is an old idea and a good one",
+        "description": "If a program is going to read the answer, don't ask for prose and then parse it. Describe the shape you want, validate what you get, and treat a mismatch like any other bad input. JSON Schema was…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "If a program is going to read the answer, don't ask for prose and then parse it. Describe the shape you want, validate what you get, and treat a mismatch like any other bad input.\n\nJSON Schema was around long before any of this and it's been a joy to see the boring standard win."
+          }
+        },
+        "textContent": "If a program is going to read the answer, don't ask for prose and then parse it. Describe the shape you want, validate what you get, and treat a mismatch like any other bad input. JSON Schema was around long before any of this and it's been a joy to see the boring standard win.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://json-schema.org/"
+        },
+        "tags": [
+          "tools"
+        ],
+        "publishedAt": "2026-11-28T15:15:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n357nt77222b",
+      "cid": "bafyreisample3n357nt77222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/attention-is-all-you-need",
+        "title": "Attention Is All You Need",
+        "description": "I finally read the transformer paper start to finish instead of nodding along when people mention it. I didn't follow all of the math. I followed more than I thought I would. Reading The Illustrated…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "I finally read the transformer paper start to finish instead of nodding along when people mention it. I didn't follow all of the math. I followed more than I thought I would.\n\nReading [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) first helped a ton."
+          }
+        },
+        "textContent": "I finally read the transformer paper start to finish instead of nodding along when people mention it. I didn't follow all of the math. I followed more than I thought I would. Reading The Illustrated Transformer first helped a ton.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://arxiv.org/abs/1706.03762"
+        },
+        "tags": [
+          "papers",
+          "basics"
+        ],
+        "publishedAt": "2026-11-25T13:00:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n2yoenyz222b",
+      "cid": "bafyreisample3n2yoenyz222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/delete-the-instructions",
+        "title": "Delete the instructions",
+        "description": "My agent instructions file had grown to a few pages. Every time something went wrong I added a line. So I deleted all of it and only added lines back when I missed them. I missed about ten. How to…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "My agent instructions file had grown to a few pages. Every time something went wrong I added a line. So I deleted all of it and only added lines back when I missed them.\n\nI missed about ten. How to run the tests, where things live, and a handful of opinions. Everything else was me yelling at a problem that was already gone."
+          }
+        },
+        "textContent": "My agent instructions file had grown to a few pages. Every time something went wrong I added a line. So I deleted all of it and only added lines back when I missed them. I missed about ten. How to run the tests, where things live, and a handful of opinions. Everything else was me yelling at a problem that was already gone.",
+        "tags": [
+          "prompting"
+        ],
+        "publishedAt": "2026-11-23T17:40:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n2qs37n3s22b",
+      "cid": "bafyreisample3n2qs37n3s22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/playwrights-aria-snapshots",
+        "title": "Playwright's aria snapshots",
+        "description": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML. If the snapshot makes no sense, that's…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML.\n\nIf the snapshot makes no sense, that's not a problem with the model. That's what someone using a screen reader gets."
+          }
+        },
+        "textContent": "A text version of a page as the accessibility tree sees it. Great for tests, and a really nice way to show a page to a model without sending a wall of HTML. If the snapshot makes no sense, that's not a problem with the model. That's what someone using a screen reader gets.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://playwright.dev/docs/aria-snapshots"
+        },
+        "tags": [
+          "testing",
+          "tools",
+          "accessibility"
+        ],
+        "publishedAt": "2026-11-20T14:25:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n2jtog7gs22b",
+      "cid": "bafyreisample3n2jtog7gs22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/vibe-coding-is-a-useful-phrase-so-lets-not-ruin-it",
+        "title": "\"Vibe coding\" is a useful phrase, so let's not ruin it",
+        "description": "The point here is that not everything built with AI help is vibe coding. If you reviewed it, tested it, and could explain it to someone else, that's just software development. I've come to like…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "The point here is that not everything built with AI help is vibe coding. If you reviewed it, tested it, and could explain it to someone else, that's just software development.\n\nI've come to like having a word for the other thing. Throwaway scripts and weekend toys are a great place to not look at the code. Production isn't."
+          }
+        },
+        "textContent": "The point here is that not everything built with AI help is vibe coding. If you reviewed it, tested it, and could explain it to someone else, that's just software development. I've come to like having a word for the other thing. Throwaway scripts and weekend toys are a great place to not look at the code. Production isn't.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://simonwillison.net/2025/Mar/19/vibe-coding/"
+        },
+        "tags": [
+          "workflow"
+        ],
+        "publishedAt": "2026-11-17T20:05:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3n27e4ne2222b",
+      "cid": "bafyreisample3n27e4ne2222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/sqlite-can-search-your-notes",
+        "title": "SQLite can search your notes",
+        "description": "Before you reach for a vector database, try full text search. FTS5 comes with most builds of SQLite, ranks results, and there's nothing to host. Embeddings are great when people search for ideas in…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Before you reach for a vector database, try full text search. FTS5 comes with most builds of SQLite, ranks results, and there's nothing to host.\n\nEmbeddings are great when people search for ideas in words you didn't use. For my own notes, I usually remember at least one of the words."
+          }
+        },
+        "textContent": "Before you reach for a vector database, try full text search. FTS5 comes with most builds of SQLite, ranks results, and there's nothing to host. Embeddings are great when people search for ideas in words you didn't use. For my own notes, I usually remember at least one of the words.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://sqlite.org/fts5.html"
+        },
+        "tags": [
+          "search",
+          "sqlite"
+        ],
+        "publishedAt": "2026-11-13T16:00:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3mzxkmlyuc22b",
+      "cid": "bafyreisample3mzxkmlyuc22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/read-the-diff-out-loud",
+        "title": "Read the diff out loud",
+        "description": "Not literally (ok, sometimes literally). When I explain each change to myself in a full sentence, I find the ones I can't explain. Those are the ones to look at. It's rubber duck debugging for code…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Not literally (ok, sometimes literally). When I explain each change to myself in a full sentence, I find the ones I can't explain. Those are the ones to look at. It's rubber duck debugging for code you didn't write."
+          }
+        },
+        "textContent": "Not literally (ok, sometimes literally). When I explain each change to myself in a full sentence, I find the ones I can't explain. Those are the ones to look at. It's rubber duck debugging for code you didn't write.",
+        "tags": [
+          "code-review"
+        ],
+        "publishedAt": "2026-11-10T13:35:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3mzo2e6m3k22b",
+      "cid": "bafyreisample3mzo2e6m3k22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/nanogpt",
+        "title": "nanoGPT",
+        "description": "If you learn best by reading source code like I do, this is a GPT small enough to hold in your head. Read the model file first. Then change something and see what breaks.",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "If you learn best by reading source code like I do, this is a GPT small enough to hold in your head. Read the model file first. Then change something and see what breaks."
+          }
+        },
+        "textContent": "If you learn best by reading source code like I do, this is a GPT small enough to hold in your head. Read the model file first. Then change something and see what breaks.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://github.com/karpathy/nanoGPT"
+        },
+        "tags": [
+          "basics",
+          "learning"
+        ],
+        "publishedAt": "2026-11-06T18:50:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3mzdjxlguk22b",
+      "cid": "bafyreisample3mzdjxlguk22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/inline-scripts-with-uv",
+        "title": "Inline scripts with uv",
+        "description": "Python scripts can list their own dependencies in a comment at the top, and uv run takes care of the rest. No virtual environment to set up and nothing to clean up after. It's become my favorite…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "Python scripts can list their own dependencies in a comment at the top, and `uv run` takes care of the rest. No virtual environment to set up and nothing to clean up after.\n\nIt's become my favorite format for one-off tools an LLM writes for me. One file, and it either runs or it doesn't."
+          }
+        },
+        "textContent": "Python scripts can list their own dependencies in a comment at the top, and uv run takes care of the rest. No virtual environment to set up and nothing to clean up after. It's become my favorite format for one-off tools an LLM writes for me. One file, and it either runs or it doesn't.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://docs.astral.sh/uv/guides/scripts/"
+        },
+        "tags": [
+          "python",
+          "tools"
+        ],
+        "publishedAt": "2026-11-02T14:30:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3myujxhp4222b",
+      "cid": "bafyreisample3myujxhp4222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/llm-on-the-command-line",
+        "title": "llm, on the command line",
+        "description": "I like tools that work with pipes. This one lets you send whatever you have to a model and get text back, so it fits in with everything else in the terminal: I ask for questions instead of a review.…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "I like tools that work with pipes. This one lets you send whatever you have to a model and get text back, so it fits in with everything else in the terminal:\n\n```sh\ngit diff --staged | llm \"What would a careful reviewer ask about this change?\"\n```\n\nI ask for questions instead of a review. Questions are harder to wave away."
+          }
+        },
+        "textContent": "I like tools that work with pipes. This one lets you send whatever you have to a model and get text back, so it fits in with everything else in the terminal: git diff --staged | llm \"What would a careful reviewer ask about this change?\" I ask for questions instead of a review. Questions are harder to wave away.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://llm.datasette.io/"
+        },
+        "tags": [
+          "tools"
+        ],
+        "publishedAt": "2026-10-27T15:20:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3myamesb4k22b",
+      "cid": "bafyreisample3myamesb4k22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/your-docs-have-a-new-reader",
+        "title": "Your docs have a new reader",
+        "description": "A proposal for a plain markdown file that tells a model where the good parts of your site are. Whether or not this is the format that sticks, I'm happy about anything that gets teams to write a…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "A proposal for a plain markdown file that tells a model where the good parts of your site are. Whether or not this is the format that sticks, I'm happy about anything that gets teams to write a short, honest overview of their own docs."
+          }
+        },
+        "textContent": "A proposal for a plain markdown file that tells a model where the good parts of your site are. Whether or not this is the format that sticks, I'm happy about anything that gets teams to write a short, honest overview of their own docs.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://llmstxt.org/"
+        },
+        "tags": [
+          "writing",
+          "tools"
+        ],
+        "publishedAt": "2026-10-19T17:10:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3mxels3yns22b",
+      "cid": "bafyreisample3mxels3yns22b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/why-a-separate-site",
+        "title": "Why a separate site",
+        "description": "I've got more small thoughts about AI than I have articles about it. They don't belong next to the longer posts on georgerodier.com, and they get lost on social media. So this is a place for links…",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "I've got more small thoughts about AI than I have articles about it. They don't belong next to the longer posts on [georgerodier.com](https://georgerodier.com), and they get lost on social media.\n\nSo this is a place for links and half-formed notes. Some of them will be wrong. I'd rather write them down and find out."
+          }
+        },
+        "textContent": "I've got more small thoughts about AI than I have articles about it. They don't belong next to the longer posts on georgerodier.com, and they get lost on social media. So this is a place for links and half-formed notes. Some of them will be wrong. I'd rather write them down and find out.",
+        "tags": [
+          "blogging"
+        ],
+        "publishedAt": "2026-10-08T13:45:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3mbcnpx5g222b",
+      "cid": "bafyreisample3mbcnpx5g222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/a-year-of-asking-better-questions",
+        "title": "A year of asking better questions",
+        "description": "What got better for me this year wasn't the prompts, it was knowing what to ask for. A vague question gets a vague answer. That was true of search engines, and it was definitely true of standups.",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "What got better for me this year wasn't the prompts, it was knowing what to ask for. A vague question gets a vague answer. That was true of search engines, and it was definitely true of standups."
+          }
+        },
+        "textContent": "What got better for me this year wasn't the prompts, it was knowing what to ask for. A vague question gets a vague answer. That was true of search engines, and it was definitely true of standups.",
+        "tags": [
+          "prompting",
+          "learning"
+        ],
+        "publishedAt": "2025-12-31T20:00:00.000Z"
+      }
+    },
+    {
+      "uri": "at://did:web:sample.invalid/site.standard.document/3leradzhi222b",
+      "cid": "bafyreisample3leradzhi222b",
+      "value": {
+        "$type": "site.standard.document",
+        "site": "at://did:web:sample.invalid/site.standard.publication/3mhwzaiblog22",
+        "path": "/notes/things-we-learned-about-llms-in-2024",
+        "title": "Things we learned about LLMs in 2024",
+        "description": "If you took a year off from following any of this, start here. A long, link-filled review of 2024 that is much calmer than living through it was.",
+        "content": {
+          "$type": "at.markpub.markdown",
+          "flavor": "gfm",
+          "text": {
+            "$type": "at.markpub.text",
+            "markdown": "If you took a year off from following any of this, start here. A long, link-filled review of 2024 that is much calmer than living through it was."
+          }
+        },
+        "textContent": "If you took a year off from following any of this, start here. A long, link-filled review of 2024 that is much calmer than living through it was.",
+        "links": {
+          "$type": "com.georgerodier.ai.link",
+          "uri": "https://simonwillison.net/2024/Dec/31/llms-in-2024/"
+        },
+        "tags": [
+          "reading"
+        ],
+        "publishedAt": "2025-01-02T14:00:00.000Z"
+      }
+    }
+  ]
+}
