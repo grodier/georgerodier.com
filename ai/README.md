@@ -4,7 +4,7 @@ A static blog whose posts live in your atproto account. You write at `/write`; s
 
 ## Go live
 
-1. In `src/config.ts`, set `account` to your Atmosphere handle. Until you do, the site shows sample posts and `/write` is a demo.
+1. In `src/config.ts`, set the empty `account` to `"georgerodier.com"`, your Atmosphere handle. Until you do, the site shows sample posts and `/write` is a demo.
 2. In Cloudflare, create a Pages project from this Git repository. Root directory `ai`, build command `npm run build`, output directory `dist`.
 3. In the project's Custom domains, add `ai.georgerodier.com`. Do this before you first sign in: sign-in only works at the `url` in `src/config.ts`.
 4. In the project's settings, create a deploy hook.
